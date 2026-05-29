@@ -4,13 +4,33 @@ using UnityEngine;
 using TMPro;
 public class GameManager : MonoBehaviour
 {
-    public TextMeshProUGUI textoContador;
+    [Header("Configuración del Timer")]
+    public float timer = 60f;
 
-    void Update()
+    private UImanager uiManager;
+    private bool timerActivo = true;
+
+    private void Awake()
     {
-        if (textoContador != null)
+        uiManager = FindObjectOfType<UImanager>();
+    }
+
+    private void Update()
+    {
+        if (!timerActivo) return;
+
+        // Restar tiempo frame a frame
+        timer -= Time.deltaTime;
+
+        // Enviar valor procesado al UIManager
+        uiManager.UpdateTimer(timer);
+
+        // Detener el timer al llegar a 0
+        if (timer <= 0f)
         {
-            textoContador.text = $"Recolectados: {InteractiveArea.totalRecolectados}";
+            timer = 0f;
+            timerActivo = false;
+            Debug.Log("¡Tiempo agotado!");
         }
     }
 }

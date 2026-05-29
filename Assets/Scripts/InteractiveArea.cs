@@ -3,23 +3,34 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public class InteractiveArea : MonoBehaviour
+
 {
-    // Contador estático compartido entre todos los coleccionables
-    public static int totalRecolectados = 0;
+    // Variable entera para el puntaje
+    private int score;
+
+    private UImanager uiManager;
+
+    private void Awake()
+    {
+        // Almacenar referencia del UIManager
+        uiManager = FindObjectOfType<UImanager>();
+    }
 
     private void OnTriggerEnter(Collider other)
     {
-        // Debug para ver qué objeto está tocando el trigger
         Debug.Log("Trigger tocado por: " + other.tag);
 
-        // Verificar que quien entró al trigger es el jugador
-        if (other.CompareTag("Player"))
+        // Detectar colisión con objeto de Tag "Collectible"
+        if (other.CompareTag("Collectible"))
         {
-            totalRecolectados++;
-            Debug.Log("Objetos recolectados: " + totalRecolectados);
+            score++;
+            Debug.Log("Score actual: " + score);
 
-            // Destruir este objeto al ser recolectado
-            Destroy(gameObject);
+            // Actualizar el texto en pantalla mediante UIManager
+            uiManager.UpdateScore(score);
+
+            // Destruir el coleccionable al ser recolectado
+            Destroy(other.gameObject);
         }
     }
 }
